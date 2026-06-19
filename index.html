@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Industries — Optify</title>
+  <meta name="description" content="Optify is a predictive AI control layer for adaptive optics systems, eliminating latency in atmospheric wavefront correction for directed energy weapons and free-space optical communications.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #0a0f1e;
+      color: #a0aec0;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5 {
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    a {
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ─── Navbar ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.3s ease, border-bottom-color 0.3s ease;
+    }
+
+    nav.scrolled {
+      background-color: rgba(10, 15, 30, 0.97);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .nav-logo {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span {
+      color: #00d4ff;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #a0aec0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    /* ─── Section base ─── */
+    .section-wrap {
+      padding: 7rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      margin-bottom: 0.875rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* ─── Hero ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 2.5rem;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 45%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 45%, black 30%, transparent 100%);
+      z-index: 0;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(0, 212, 255, 0.055) 0%, transparent 68%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      width: 100%;
+      padding-top: 4rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.6rem, 7.5vw, 5.25rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-headline .accent {
+      color: #00d4ff;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.175rem);
+      color: #a0aec0;
+      max-width: 660px;
+      line-height: 1.78;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.875rem;
+      border: 1px solid rgba(0, 212, 255, 0.28);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .badge::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #00d4ff;
+      flex-shrink: 0;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 0.875rem 2.125rem;
+      background: transparent;
+      border: 1.5px solid #00d4ff;
+      color: #00d4ff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .cta-button:hover {
+      background: #00d4ff;
+      color: #0a0f1e;
+      text-decoration: none;
+    }
+
+    /* ─── Problem ─── */
+    .problem-text p {
+      margin-bottom: 1.375rem;
+      font-size: 1.025rem;
+      max-width: 700px;
+    }
+
+    .problem-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .comparison-box {
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-left: 3px solid #00d4ff;
+      padding: 1.875rem 2rem;
+      background: rgba(0, 212, 255, 0.025);
+    }
+
+    .comparison-box h4 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      margin-bottom: 1.5rem;
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .step-connector {
+      width: 1px;
+      height: 18px;
+      background: rgba(0, 212, 255, 0.2);
+      margin-left: 15px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #00d4ff;
+      letter-spacing: 0;
+    }
+
+    .comparison-box.predictive .step-num {
+      border-color: rgba(0, 212, 255, 0.55);
+      background: rgba(0, 212, 255, 0.07);
+    }
+
+    .step-label {
+      font-size: 0.875rem;
+      color: #a0aec0;
+      font-weight: 500;
+    }
+
+    .comparison-note {
+      font-size: 0.75rem;
+      color: rgba(160, 174, 192, 0.55);
+      margin-top: 1.25rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ─── Solution ─── */
+    .solution-intro {
+      font-size: 1.025rem;
+      max-width: 700px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .benchmark-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .benchmark-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 520px;
+    }
+
+    .benchmark-table thead tr {
+      background: rgba(0, 212, 255, 0.1);
+      border-bottom: 2px solid rgba(0, 212, 255, 0.35);
+    }
+
+    .benchmark-table thead th {
+      padding: 0.875rem 1.25rem;
+      text-align: left;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      white-space: nowrap;
+    }
+
+    .benchmark-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+      transition: background-color 0.15s ease;
+    }
+
+    .benchmark-table tbody tr:hover {
+      background: rgba(0, 212, 255, 0.035);
+    }
+
+    .benchmark-table tbody td {
+      padding: 1rem 1.25rem;
+      color: #a0aec0;
+    }
+
+    .benchmark-table tbody td:first-child {
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .improvement {
+      color: #00d4ff;
+      font-weight: 700;
+    }
+
+    .table-caption {
+      margin-top: 1rem;
+      font-size: 0.775rem;
+      color: rgba(160, 174, 192, 0.55);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ─── Validation ─── */
+    .validation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .validation-col > h3 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 1.375rem;
+    }
+
+    .validation-col p {
+      font-size: 0.95rem;
+      line-height: 1.78;
+    }
+
+    .citation {
+      font-size: 0.775rem;
+      color: rgba(160, 174, 192, 0.55);
+      font-style: italic;
+      margin-top: 1.25rem;
+      padding-left: 0.875rem;
+      border-left: 2px solid rgba(0, 212, 255, 0.3);
+      line-height: 1.6;
+    }
+
+    .partner-card {
+      border-left: 3px solid #00d4ff;
+      padding: 1.25rem 1.5rem;
+      background: rgba(0, 212, 255, 0.025);
+      margin-bottom: 1.125rem;
+    }
+
+    .partner-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .partner-card h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.625rem;
+    }
+
+    .partner-card p {
+      font-size: 0.875rem;
+      line-height: 1.68;
+      color: #a0aec0;
+    }
+
+    /* ─── Team ─── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      padding: 2rem 2rem 2rem;
+      background: rgba(255, 255, 255, 0.015);
+      transition: border-color 0.25s ease;
+    }
+
+    .team-card:hover {
+      border-color: rgba(0, 212, 255, 0.28);
+    }
+
+    .team-initials {
+      width: 44px;
+      height: 44px;
+      background: rgba(0, 212, 255, 0.09);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #00d4ff;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.375rem;
+    }
+
+    .team-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    .team-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      margin-bottom: 1.125rem;
+    }
+
+    .team-card p {
+      font-size: 0.9rem;
+      line-height: 1.72;
+    }
+
+    /* ─── Contact ─── */
+    #contact-section {
+      text-align: center;
+    }
+
+    #contact-section .section-label,
+    #contact-section .section-title {
+      text-align: center;
+    }
+
+    .contact-body {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .contact-body p {
+      font-size: 1.025rem;
+      line-height: 1.82;
+      margin-bottom: 2.25rem;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #00d4ff;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .contact-email:hover {
+      opacity: 0.8;
+      text-decoration: none;
+    }
+
+    .contact-location {
+      font-size: 0.775rem;
+      color: rgba(160, 174, 192, 0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-copy {
+      font-size: 0.775rem;
+      color: rgba(160, 174, 192, 0.45);
+    }
+
+    .footer-link {
+      font-size: 0.775rem;
+      color: rgba(160, 174, 192, 0.45);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.25rem;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+        background: rgba(10, 15, 30, 0.98);
+        border-bottom: 1px solid rgba(0, 212, 255, 0.14);
+        padding: 0.75rem 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        padding: 0;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .section-wrap {
+        padding: 5rem 1.25rem;
+      }
+
+      #hero {
+        padding: 0 1.25rem;
+      }
+
+      .hero-inner {
+        padding-top: 5rem;
+      }
+
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .validation-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 0.625rem;
+        text-align: center;
+        padding: 2rem 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-headline {
+        font-size: 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Aether <span>Industries</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#validation">Validation</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ─── SECTION 1: HERO ─── -->
+  <section id="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Aether Industries &mdash; Optify</p>
+      <h1 class="hero-headline">
+        The AI That Predicts.<br>
+        <span class="accent">Not Just Reacts.</span>
+      </h1>
+      <p class="hero-sub">Optify is a predictive AI control layer for adaptive optics systems, eliminating latency in atmospheric wavefront correction for directed energy weapons and free-space optical communications.</p>
+      <div class="hero-badges">
+        <span class="badge">Backed by TISTEF</span>
+        <span class="badge">Backed by NIWC Pacific</span>
+      </div>
+      <a href="#solution" class="cta-button">See the Technology</a>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ─── SECTION 2: THE PROBLEM ─── -->
+  <div id="problem" class="section-wrap">
+    <p class="section-label">Challenge</p>
+    <h2 class="section-title">The Problem</h2>
+    <div class="problem-text">
+      <p>Lasers traveling through the atmosphere are constantly distorted by turbulence — the same effect that makes stars twinkle and heat shimmer above roads. For directed energy weapons and satellite laser communications, this distortion is a critical performance constraint.</p>
+      <p>Current adaptive optics systems correct this distortion in real time. But they work by measuring the problem and then fixing it — meaning the correction is always arriving one frame too late. The atmosphere has already moved on.</p>
+      <p>In a directed energy engagement, that latency means longer dwell time to achieve effects — the difference between a hit and a miss against a fast-moving threat. In laser communications, it means link dropout during a satellite pass that can never be recovered.</p>
+    </div>
+
+    <div class="comparison-grid">
+      <div class="comparison-box reactive">
+        <h4>Reactive Controller</h4>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <span class="step-label">Measure distortion</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <span class="step-label">Correct wavefront</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <span class="step-label">Repeat &mdash; one frame late</span>
+          </div>
+        </div>
+        <p class="comparison-note">Correction always lags behind the atmosphere. Each cycle chases a wavefront that has already moved.</p>
+      </div>
+      <div class="comparison-box predictive">
+        <h4>Optify Predictive Controller</h4>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <span class="step-label">Forecast next wavefront state</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <span class="step-label">Pre-compensate in advance</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <span class="step-label">Confirm and refine</span>
+          </div>
+        </div>
+        <p class="comparison-note">Correction applied before the distortion arrives. The controller leads, not lags.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ─── SECTION 3: THE SOLUTION ─── -->
+  <div id="solution" class="section-wrap">
+    <p class="section-label">Technology</p>
+    <h2 class="section-title">Optify</h2>
+    <p class="solution-intro">Optify replaces the standard integrator controller with an LSTM-based temporal predictor trained on atmospheric turbulence sequences. Instead of correcting distortions after they arrive, Optify forecasts where the wavefront is going milliseconds ahead and pre-compensates. No hardware changes required — Optify is a software layer that runs on existing adaptive optics systems.</p>
+
+    <div class="benchmark-wrap">
+      <table class="benchmark-table">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Integrator RMS</th>
+            <th>Optify RMS</th>
+            <th>Improvement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Weak (D/r&#8320;=3, 10 m/s)</td>
+            <td>1.013 rad</td>
+            <td>0.996 rad</td>
+            <td class="improvement">+1.7%</td>
+          </tr>
+          <tr>
+            <td>Moderate (D/r&#8320;=5, 20 m/s)</td>
+            <td>1.799 rad</td>
+            <td>1.761 rad</td>
+            <td class="improvement">+2.1%</td>
+          </tr>
+          <tr>
+            <td>Strong (D/r&#8320;=10, 30 m/s)</td>
+            <td>3.120 rad</td>
+            <td>3.016 rad</td>
+            <td class="improvement">+3.3%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">Simulation results across three atmospheric turbulence regimes. Hardware validation planned at TISTEF atmospheric ranges, UCF.</p>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ─── SECTION 4: VALIDATION ─── -->
+  <div id="validation" class="section-wrap">
+    <p class="section-label">Evidence</p>
+    <h2 class="section-title">Validation</h2>
+    <div class="validation-grid">
+      <div class="validation-col">
+        <h3>Research Foundation</h3>
+        <p>NASA JPL demonstrated predictive adaptive optics control on real hardware for the Laser Communications Relay Demonstration, achieving approximately 4x improvement over the standard integrator controller. Their 2019 SPIE paper identified non-stationary turbulence statistics as the key unsolved challenge for continuous FSO operation — the precise problem Optify's LSTM architecture is designed to address.</p>
+        <p class="citation">Tesch et al., Adaptive Control for the IOS Adaptive Optics System, SPIE 11135, 2019</p>
+      </div>
+      <div class="validation-col">
+        <h3>Institutional Partners</h3>
+        <div class="partner-card">
+          <h4>TISTEF</h4>
+          <p>Townes Institute Science Technology Experimentation Facility, University of Central Florida. The only university-authorized laser test range in the United States. Hardware access and atmospheric range validation partner.</p>
+        </div>
+        <div class="partner-card">
+          <h4>NIWC Pacific</h4>
+          <p>Naval Information Warfare Center Pacific. Active research collaboration on atmospheric turbulence mitigation for free-space optical communications links.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ─── SECTION 5: TEAM ─── -->
+  <div id="team" class="section-wrap">
+    <p class="section-label">Founders</p>
+    <h2 class="section-title">Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-initials">ES</div>
+        <h3>Ezra Stone</h3>
+        <p class="team-role">Co-Founder</p>
+        <p>Machine learning architecture, model development, simulation environment, and system integration. Responsible for the Optify predictive AO prototype.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-initials">RD</div>
+        <h3>Ryan DeMaria</h3>
+        <p class="team-role">Co-Founder</p>
+        <p>Computer science, systems architecture, and customer development. Team liaison to TISTEF and NIWC Pacific. University of Central Florida.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ─── SECTION 6: CONTACT ─── -->
+  <div id="contact" class="section-wrap" id="contact-section" style="text-align:center;">
+    <p class="section-label" style="text-align:center;">Get in Touch</p>
+    <h2 class="section-title" style="text-align:center;">Contact</h2>
+    <div class="contact-body">
+      <p>Aether Industries is currently working with select research and defense partners. If you are a system integrator, defense contractor, or research institution working on directed energy or free-space optical communications, we would like to hear from you.</p>
+      <a href="mailto:contact@aetherindustries.net" class="contact-email">contact@aetherindustries.net</a>
+      <p class="contact-location">Orlando, FL &mdash; 2026</p>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span class="footer-copy">&copy; 2026 Aether Industries. Built in Orlando, FL.</span>
+    <a href="https://aetherindustries.net" class="footer-link">aetherindustries.net</a>
+  </footer>
+
+
+  <script>
+    // Navbar: solid background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', function () {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+  </script>
+
+</body>
+</html>
