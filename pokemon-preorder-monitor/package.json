@@ -1,0 +1,17 @@
+{
+  "name": "pokemon-preorder-monitor",
+  "version": "1.0.0",
+  "description": "Watches Pokemon Center product/search pages and alerts you the moment a preorder or restock goes live so you can check out yourself. No auto-purchasing.",
+  "type": "module",
+  "bin": {
+    "pkmn-monitor": "./monitor.js"
+  },
+  "scripts": {
+    "start": "node monitor.js",
+    "once": "node monitor.js --once"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

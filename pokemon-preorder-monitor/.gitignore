@@ -1,0 +1,4 @@
+# Your real config holds webhook URLs / tokens — never commit it.
+config.json
+node_modules/
+*.log

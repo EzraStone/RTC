@@ -1,0 +1,30 @@
+{
+  "pollIntervalSeconds": 60,
+  "jitterSeconds": 20,
+  "reAlertAfterMinutes": 0,
+  "requestTimeoutSeconds": 25,
+
+  "targets": [
+    {
+      "name": "Pokemon 30th Anniversary Elite Trainer Box",
+      "url": "https://www.pokemoncenter.com/product/REPLACE-WITH-REAL-PRODUCT-SLUG",
+      "mustContain": "elite trainer box"
+    },
+    {
+      "name": "Pokemon Center search — 30th anniversary",
+      "url": "https://www.pokemoncenter.com/search/30th%20anniversary%20elite%20trainer%20box"
+    }
+  ],
+
+  "alerts": {
+    "_comment": "Fill in ONLY the channels you want. Any left blank are skipped.",
+
+    "discordWebhookUrl": "",
+    "slackWebhookUrl": "",
+
+    "ntfyTopic": "",
+    "ntfyServer": "https://ntfy.sh",
+
+    "webhookUrl": ""
+  }
+}
