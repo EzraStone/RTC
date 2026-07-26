@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL MDA — Baltic Undersea Infrastructure Watch</title>
+<meta name="description" content="Maritime domain awareness console for critical undersea infrastructure: dark-vessel detection, AIS spoofing analysis and behavioural pattern-of-life findings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1L14.5 8L8 15L1.5 8Z' fill='none' stroke='%2348aff0' stroke-width='1.4'/%3E%3Cpath d='M8 4.5L11.5 8L8 11.5L4.5 8Z' fill='%2348aff0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 1L14.5 8L8 15L1.5 8L8 1Z" stroke="#48aff0" stroke-width="1.2"/>
+        <path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="#48aff0" fill-opacity="0.55"/>
+      </svg>
+      <div>
+        <div class="brand-name">SENTINEL</div>
+        <div class="brand-sub">Maritime Domain Awareness</div>
+      </div>
+    </div>
+
+    <nav class="breadcrumb" aria-label="Workspace">
+      <span>Workspaces</span><span class="sep">/</span>
+      <span>Undersea Infrastructure</span><span class="sep">/</span>
+      <strong>Baltic Sea AOR</strong>
+    </nav>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="omnibox">
+      <span class="omnibox-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Search contacts, assets, findings…"
+             autocomplete="off" spellcheck="false" aria-label="Search objects">
+      <div class="omnibox-results" id="search-results" role="listbox"></div>
+    </div>
+
+    <div class="clock" id="clock">—</div>
+
+    <div class="transport" id="transport" role="group" aria-label="Simulation transport">
+      <button data-action="playpause" title="Play / pause (Space)">❚❚</button>
+      <button data-rate="1">1×</button>
+      <button data-rate="10">10×</button>
+      <button data-rate="60">60×</button>
+      <button data-rate="300">300×</button>
+    </div>
+  </header>
+
+  <aside id="rail" aria-label="Layers and filters"></aside>
+
+  <main id="center">
+    <div id="map-wrap">
+      <canvas id="map" aria-label="Operational picture"></canvas>
+
+      <div class="map-overlay map-readout" id="map-readout">—</div>
+
+      <div class="map-overlay map-tools">
+        <button data-action="zoom-in" title="Zoom in">+</button>
+        <button data-action="zoom-out" title="Zoom out">−</button>
+        <button data-action="fit" title="Fit area of responsibility (F)">⤢</button>
+      </div>
+
+      <div class="map-overlay map-legend">
+        <div class="lg-title">Assets</div>
+        <div class="lg-row"><span class="lg-line" style="background:var(--asset-telecom)"></span>Telecom cable</div>
+        <div class="lg-row"><span class="lg-line" style="background:var(--asset-power)"></span>Power interconnector</div>
+        <div class="lg-row"><span class="lg-line" style="background:var(--asset-gas)"></span>Gas pipeline</div>
+        <div class="lg-title" style="margin-top:6px">Contacts</div>
+        <div class="lg-row"><span class="lg-line" style="background:#67818f;height:6px;width:6px;border-radius:50%"></span>Routine traffic</div>
+        <div class="lg-row"><span class="lg-line" style="background:var(--sev-critical);height:6px;width:6px;border-radius:50%"></span>Flagged by finding</div>
+        <div class="lg-row"><span class="lg-line" style="border:1px solid var(--cat-dark);height:7px;width:7px;border-radius:50%;background:none"></span>Dark — last known</div>
+      </div>
+
+      <div class="map-overlay map-scale" id="map-scale">
+        <div id="scale-text">—</div>
+        <div class="bar" id="scale-bar" style="width:80px"></div>
+      </div>
+
+      <div id="map-tip"></div>
+    </div>
+
+    <div id="timeline">
+      <canvas id="timeline-canvas"></canvas>
+      <div class="tl-label">Findings raised</div>
+    </div>
+
+    <div id="dock"></div>
+  </main>
+
+  <aside id="inspector" aria-label="Object inspector"></aside>
+
+  <footer id="statusbar">
+    <div class="status-item">
+      <span class="led" id="src-led"></span>
+      <span class="si-label">Source</span>
+      <span class="si-value" id="src-label">—</span>
+    </div>
+    <div class="status-item"><span class="si-label">Detail</span><span class="si-value" id="src-detail">—</span></div>
+    <div class="status-item"><span class="si-label">Contacts</span><span class="si-value" id="st-contacts">0</span></div>
+    <div class="status-item"><span class="si-label">Messages</span><span class="si-value" id="st-messages">0</span></div>
+    <div class="status-item"><span class="si-label">Active findings</span><span class="si-value" id="st-findings">0</span></div>
+    <div class="status-item"><span class="si-label">Analytics</span><span class="si-value" id="st-analytics">—</span></div>
+    <div class="status-item push"><span class="si-label">Cursor</span><span class="si-value" id="st-cursor">—</span></div>
+    <div class="status-item"><span class="si-value" id="st-build">SENTINEL MDA · prototype</span></div>
+  </footer>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "sentinel-mda",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Maritime domain awareness console for critical undersea infrastructure in the Baltic Sea AOR.",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

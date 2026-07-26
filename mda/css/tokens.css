@@ -1,0 +1,92 @@
+/*
+ * Design tokens.
+ *
+ * The neutral ramp and semantic colours follow Palantir's Blueprint dark
+ * theme, which is the house style this console is built to sit inside.
+ * Everything else - density, type scale, the severity ramp - is derived from
+ * it so panels composed from these tokens read as one system.
+ */
+
+:root {
+  /* Neutral ramp, darkest to lightest. */
+  --black: #10161a;
+  --dark1: #182026;
+  --dark2: #202b33;
+  --dark3: #293742;
+  --dark4: #30404d;
+  --dark5: #394b59;
+  --gray1: #5c7080;
+  --gray2: #738694;
+  --gray3: #8a9ba8;
+  --gray4: #a7b6c2;
+  --gray5: #bfccd6;
+  --light1: #ced9e0;
+  --light3: #e1e8ed;
+  --light5: #f5f8fa;
+
+  /* Surfaces. */
+  --bg-app: var(--black);
+  --bg-panel: var(--dark1);
+  --bg-header: var(--dark2);
+  --bg-raised: var(--dark3);
+  --bg-hover: #22303c;
+  --bg-selected: #1c3f5c;
+  --bg-map: #0a1016;
+  --bg-sea: #0d1a24;
+  --bg-land: #1b242c;
+
+  /* Lines. */
+  --border: #2a3742;
+  --border-strong: var(--dark4);
+  --graticule: rgba(92, 112, 128, 0.16);
+
+  /* Text. */
+  --text: var(--light1);
+  --text-muted: var(--gray3);
+  --text-dim: var(--gray1);
+  --text-bright: var(--light5);
+
+  /* Accent. */
+  --accent: #48aff0;
+  --accent-strong: #137cbd;
+  --accent-dim: rgba(72, 175, 240, 0.16);
+
+  /* Severity ramp. */
+  --sev-critical: #ff5c5c;
+  --sev-high: #ff8c46;
+  --sev-medium: #f2b134;
+  --sev-low: #d7c94a;
+  --sev-info: #8a9ba8;
+  --ok: #3dcc91;
+
+  /* Detection categories. */
+  --cat-dark: #ad99ff;
+  --cat-spoof: #ff66a1;
+  --cat-behaviour: #48aff0;
+
+  /* Asset kinds - kept in sync with ASSET_COLORS in data/infrastructure.js. */
+  --asset-telecom: #42d4c4;
+  --asset-power: #f2b134;
+  --asset-gas: #ff7a59;
+
+  /* Type. */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --fs-micro: 9px;
+  --fs-label: 10px;
+  --fs-body: 11px;
+  --fs-data: 11px;
+  --fs-title: 12px;
+  --fs-lg: 14px;
+
+  /* Density. */
+  --row-h: 22px;
+  --header-h: 26px;
+  --topbar-h: 38px;
+  --statusbar-h: 22px;
+  --rail-w: 254px;
+  --inspector-w: 344px;
+  --dock-h: 232px;
+  --pad: 8px;
+  --radius: 2px;
+}
