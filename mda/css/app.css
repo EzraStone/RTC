@@ -407,3 +407,25 @@ table.grid td.name { color: var(--text-bright); }
 @media (max-width: 1400px) {
   :root { --rail-w: 220px; --inspector-w: 310px; }
 }
+
+/* In a short viewport the map is the first thing to get squeezed, so give the
+   dock and timeline back to it rather than letting the plot shrink to a strip. */
+@media (max-height: 860px) {
+  :root { --dock-h: 186px; }
+}
+@media (max-height: 700px) {
+  :root { --dock-h: 150px; }
+  #timeline { height: 36px; }
+}
+@media (max-height: 560px) {
+  :root { --dock-h: 122px; }
+  #timeline { display: none; }
+  .map-legend { display: none; }
+}
+
+/* The status bar is a single nowrap row; below a comfortable width the
+   lower-priority readouts drop out rather than pushing the page sideways. */
+#statusbar { overflow: hidden; }
+@media (max-width: 1280px) {
+  #statusbar .status-item.optional { display: none; }
+}
